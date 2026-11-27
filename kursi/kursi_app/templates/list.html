@@ -1,14 +1,18 @@
 {% extends "base.html" %}
+{% load static %}
 {% block 'title' %}Главная страница{% endblock 'title' %}
 {% block 'main-content' %}
+<h1>Список транспортов</h1>
 <table>
     <thead>
         <th>Транспорт</th>
+        <th></th>
         <th>Цена</th>
     </thead>
     <tbody>
         {% for v in vehicle %}
             <tr>
+                <td><img src="{% static v.image %}" alt="" style='height: 13em;'></td>
                 <td>{{v.name}}</td>
                 <td>{{v.price}}</td>
             </tr>

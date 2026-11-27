@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block 'title' %}Записаться{% endblock 'title' %}
+{% block 'main-content' %}
+<h1>Записаться</h1>
+<form method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type='submit'>Записаться</button>
+</form>
+{% endblock 'main-content' %}

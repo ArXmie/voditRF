@@ -8,6 +8,22 @@
     <title>{% block 'title' %}{% endblock 'title' %}</title>
 </head>
 <body>
-    {% block 'main-content' %}{% endblock 'main-content' %}
+    <header>
+        <div class='logo-buttons'>
+            <div class='logo'>
+                <img src="{% static 'assets/boat.png' %}" alt="" class='white' style='height: 3em'>
+                <a href="{% url 'list' %}">Водить.РФ</a>
+            </div>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </header>
+    <main>{% block 'main-content' %}{% endblock 'main-content' %}</main>
 </body>
 </html>
