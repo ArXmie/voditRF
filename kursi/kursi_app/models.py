@@ -27,12 +27,15 @@ class Vehicle(models.Model):
 class Payment(models.Model):
     name = models.CharField(max_length=255)
 
+    def __str__(self):
+        return self.name
+
 class Request(models.Model):
-    user = models.ForeignKey('Пользователь', MyUser, on_delete=models.CASCADE)
-    vehicle = models.ForeignKey('Транспорт', Vehicle, on_delete=models.CASCADE)
+    user = models.ForeignKey(MyUser, on_delete=models.CASCADE)
+    vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE, verbose_name='Транспорт')
     date = models.DateTimeField('Дата практики')
     status = models.IntegerField(choices=[(0, 'Новый'), 
         (1, 'В процессе'),
         (2, 'Завершено')], default=0)
-    payment = models.ForeignKey('Способ Оплаты', Payment, on_delete=models.CASCADE)
+    payment = models.ForeignKey(Payment, on_delete=models.CASCADE, verbose_name='Способ Оплаты')
     created_at = models.DateTimeField(auto_now=True)
