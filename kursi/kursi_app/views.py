@@ -10,7 +10,7 @@ from .models import *
 class MyRegistrationView(CreateView):
     form_class = UserCreateForm
     template_name = 'register.html'
-    success_url = "profile"
+    success_url = reverse_lazy('profile')
 
 class VehicleView(ListView):
     model = Vehicle
@@ -21,8 +21,8 @@ class VehicleView(ListView):
 class RequestView(FormView):
     form_class = UserCreateForm
     template_name = 'request.html'
-    success_url = "profile"
-
+    success_url = reverse_lazy('profile')
+    
     def form_valid(self, form):
         obj = form.save(commit=False)
         obj.user = self.request.user

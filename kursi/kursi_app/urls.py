@@ -3,5 +3,9 @@ from django.contrib.auth.views import LoginView
 from .views import *
 
 urlpatterns = [
-    path('', LoginView.as_view(), name='login'),
+    path('login/', LoginView.as_view(), name='login'),
+    path('register/', MyRegistrationView.as_view(), name='register'),
+    path('profile/', ProfileView, name='profile'),
+    path('request/', RequestView.as_view(), name='request'),
+    path('', VehicleView.as_view(), name='list')
 ]

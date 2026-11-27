@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block 'title' %}Главная страница{% endblock 'title' %}
+{% block 'main-content' %}
+<table>
+    <thead>
+        <th>Транспорт</th>
+        <th>Цена</th>
+    </thead>
+    <tbody>
+        {% for v in vehicle %}
+            <tr>
+                <td>{{v.name}}</td>
+                <td>{{v.price}}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td>Пока не завезли :c</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p>Страниц: {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</p>
+{% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+{% endif %}
+{% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Следующее</a>
+{% endif %}
+{% endblock 'main-content' %}
