@@ -6,7 +6,7 @@ from .models import *
 class UserCreateForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = MyUser
-        fields = ['username', 'phone']
+        fields = ['username', 'email', 'phone']
 
 class RequestForm(ModelForm):
     class Meta:

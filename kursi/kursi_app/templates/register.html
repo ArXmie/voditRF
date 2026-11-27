@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block 'title' %}Регистрация{% endblock 'title' %}
+{% block 'main-content' %}
+Регистрация
+<form method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type='submit'>Зарегистрироваться</button>
+</form>
+<p>Есть аккаунт?<a href="{% url 'login' %}">Войти</a></p>
+{% endblock 'main-content' %}

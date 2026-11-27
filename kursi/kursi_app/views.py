@@ -7,7 +7,6 @@ from django.views.generic import ListView, FormView, CreateView
 from .forms import *
 from .models import *
 
-# Create your views here.
 class MyRegistrationView(CreateView):
     form_class = UserCreateForm
     template_name = 'register.html'
