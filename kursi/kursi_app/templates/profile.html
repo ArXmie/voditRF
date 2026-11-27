@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block 'title' %}Профиль{% endblock 'title' %}
+{% block 'main-content' %}
+<h1>Добро пожаловать, {{user.username}}</h1>
+<h2>Список заявок</h2>
+<table>
+    <thead>
+        <th></th>
+        <th>Транспорт</th>
+        <th>Цена</th>
+        <th>Дата практики</th>
+        <th>Статус</th>
+        <th>Способ оплаты</th>
+    </thead>
+    <tbody>
+        {% for v in page_obj %}
+            <tr>
+                <td>{{v.user.username}}</td>
+                <td>{{v.vehicle.name}}</td>
+                <td>{{v.vehicle.price}}</td>
+                <td>{{v.date}}</td>
+                <td>{{v.get_status_display}}</td>
+                <td>{{v.payment.name}}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td>Пустой список</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p>Страниц: {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</p>
+{% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+{% endif %}
+{% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Следующее</a>
+{% endif %}
+{% endblock 'main-content' %}
