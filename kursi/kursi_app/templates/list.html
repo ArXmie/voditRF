@@ -3,7 +3,7 @@
 {% block 'title' %}Главная страница{% endblock 'title' %}
 {% block 'main-content' %}
 <h1>Список транспортов</h1>
-<table>
+<table class="cards vehicles">
     <thead>
         <th>Транспорт</th>
         <th></th>
@@ -12,9 +12,9 @@
     <tbody>
         {% for v in vehicle %}
             <tr>
-                <td><img src="{% static v.image %}" alt="" style='height: 13em;'></td>
-                <td>{{v.name}}</td>
-                <td>{{v.price}}</td>
+                <td class="photo"><img src="{% static v.image %}" alt="{{v.name}}" style='height: 13em;'></td>
+                <td class="name">{{v.name}}</td>
+                <td data-label="Цена">{{v.price}}</td>
             </tr>
         {% empty %}
             <tr>
@@ -24,10 +24,12 @@
     </tbody>
 </table>
 <p>Страниц: {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</p>
+<div class="pager">
 {% if page_obj.has_previous %}
-    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    <a class="button" href="?page={{ page_obj.previous_page_number }}">Назад</a>
 {% endif %}
 {% if page_obj.has_next %}
-    <a href="?page={{ page_obj.next_page_number }}">Следующее</a>
+    <a class="button" href="?page={{ page_obj.next_page_number }}">Следующее</a>
 {% endif %}
+</div>
 {% endblock 'main-content' %}

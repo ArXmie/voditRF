@@ -4,7 +4,7 @@
 {% block 'main-content' %}
 <h1>Запись</h1>
     <p>Клиент: {{req.user.username}}</p>
-    <img src="{% static req.vehicle.image %}" alt="" style='height: 13em;'>
+    <img class="vehicle-photo" src="{% static req.vehicle.image %}" alt="{{req.vehicle.name}}" style='height: 13em;'>
     <p>Транспорт: {{req.vehicle.name}}</p>
     <p>Цена: {{req.vehicle.price}}</p>
     <p>Дата практики: {{req.date}}</p>
@@ -17,7 +17,7 @@
     <button type='submit'>Отправить</button>
 </form>
 {% for c in comment %}
-    <p>{{c.user.username}}</p>
+    <h3>{{c.user.username}}</h3>
     <p>{{c.comment}}</p>
 {% empty %}
     <p>Оставьте свой отзыв</p>

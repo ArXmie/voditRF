@@ -3,7 +3,7 @@
 {% block 'main-content' %}
 <h1>Добро пожаловать, {{user.username}}</h1>
 <h2>Список заявок</h2>
-<table>
+<table class="cards requests">
     <thead>
         <th></th>
         <th>Транспорт</th>
@@ -15,13 +15,13 @@
     <tbody>
         {% for v in page_obj %}
             <tr>
-                <td>{{v.user.username}}</td>
-                <td>{{v.vehicle.name}}</td>
-                <td>{{v.vehicle.price}}</td>
-                <td>{{v.date}}</td>
-                <td>{{v.get_status_display}}</td>
-                <td>{{v.payment.name}}</td>
-                <td><a href="{% url 'request-detail' v.pk %}">Зайти</a></td>
+                <td class="client">{{v.user.username}}</td>
+                <td class="name">{{v.vehicle.name}}</td>
+                <td data-label="Цена">{{v.vehicle.price}}</td>
+                <td data-label="Дата практики">{{v.date}}</td>
+                <td data-label="Статус">{{v.get_status_display}}</td>
+                <td data-label="Способ оплаты">{{v.payment.name}}</td>
+                <td class="action"><a class="button" href="{% url 'request-detail' v.pk %}">Зайти</a></td>
             </tr>
         {% empty %}
             <tr>
@@ -30,12 +30,14 @@
         {% endfor %}
     </tbody>
 </table>
-<a href="{% url 'request' %}">Записаться</a>
+<a class="button primary" href="{% url 'request' %}">Записаться</a>
 <p>Страниц: {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</p>
+<div class="pager">
 {% if page_obj.has_previous %}
-    <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    <a class="button" href="?page={{ page_obj.previous_page_number }}">Назад</a>
 {% endif %}
 {% if page_obj.has_next %}
-    <a href="?page={{ page_obj.next_page_number }}">Следующее</a>
+    <a class="button" href="?page={{ page_obj.next_page_number }}">Следующее</a>
 {% endif %}
+</div>
 {% endblock 'main-content' %}
